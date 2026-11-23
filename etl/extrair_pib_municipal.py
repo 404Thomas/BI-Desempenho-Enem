@@ -1,10 +1,19 @@
 """
-Extração do PIB e PIB per capita municipal (IBGE - PIB dos Municípios) via API SIDRA
-e deflação pelo IPCA, para o período de análise do projeto de BI (2014-2023).
+Extração do PIB municipal (IBGE - PIB dos Municípios) e da população residente
+via API SIDRA, cálculo do PIB per capita e deflação pelo IPCA, para o período de
+análise do projeto de BI (2014-2023).
+
+População:
+  - Estimativas de População (tabela 6579) nos anos em que existem;
+  - Censo Demográfico 2022 (tabela 4709) para 2022, quando não houver estimativa;
+  - anos sem nenhuma das duas (ex.: 2023) são interpolados linearmente entre os
+    anos vizinhos do mesmo município, ou repetem o ano mais próximo nas pontas.
+  A coluna "fonte_populacao" registra a origem de cada valor.
 
 Camadas geradas:
   dados/raw/ibge/pib_<tabela>_<ano>.json   -> resposta bruta da API (reprodutibilidade)
   dados/raw/ibge/ipca_<ano>.json
+  dados/raw/ibge/pop_<tabela>_<ano>.json
   dados/processed/pib_municipal.csv        -> tabela tratada, pronta para o DW
 
 Uso:
@@ -32,6 +41,10 @@ API_META = "https://servicodados.ibge.gov.br/api/v3/agregados"
 TABELAS_PIB = [5938]
 
 TABELA_IPCA = 1737  # IPCA - série histórica mensal (número-índice)
+
+TABELA_POP_ESTIMATIVA = 6579  # Estimativas de População (população residente estimada)
+TABELA_POP_CENSO = 4709       # Censo 2022 - população residente
+ANO_CENSO = 2022
 
 RAIZ = Path(__file__).resolve().parent.parent  # raiz do repositório
 DIR_RAW = RAIZ / "dados" / "raw" / "ibge"
@@ -156,10 +169,86 @@ def extrair_ipca(inicio: int, fim: int) -> pd.Series:
     return pd.Series(medias, name="ipca_indice_medio")
 
 
+def extrair_populacao(inicio: int, fim: int) -> pd.DataFrame:
+    """
+    Devolve (co_municipio, ano, populacao, fonte_populacao) para inicio..fim.
+    Busca também o ano seguinte ao fim, se existir, para poder interpolar o último ano.
+    """
+    meta = metadados(TABELA_POP_ESTIMATIVA)
+    var_est = achar_variavel(meta, "populacao residente estimada") or achar_variavel(meta, "populacao")
+    if var_est is None:
+        sys.exit("Variável de população estimada não encontrada na tabela 6579.")
+    anos_est = periodos_disponiveis(TABELA_POP_ESTIMATIVA)
+    print(f"Tabela {TABELA_POP_ESTIMATIVA}: estimativas disponíveis em "
+          f"{sorted(a for a in anos_est if inicio - 1 <= a <= fim + 2)}")
+
+    partes = []
+    # Um ano antes e dois depois do período servem só de apoio à interpolação
+    for ano in sorted(a for a in anos_est if inicio - 1 <= a <= fim + 2):
+        print(f"Baixando população estimada {ano}...")
+        dados = get_json(f"{API_SIDRA}/t/{TABELA_POP_ESTIMATIVA}/n6/all/v/{var_est['id']}/p/{ano}")
+        (DIR_RAW / f"pop_{TABELA_POP_ESTIMATIVA}_{ano}.json").write_text(
+            json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+        df = sidra_para_df(dados)
+        df["fonte_populacao"] = "estimativa"
+        partes.append(df)
+
+    if inicio <= ANO_CENSO <= fim + 2 and ANO_CENSO not in anos_est:
+        meta_c = metadados(TABELA_POP_CENSO)
+        var_c = achar_variavel(meta_c, "populacao residente", excluir=("densidade", "%"))
+        if var_c is None:
+            sys.exit(f"Variável de população não encontrada na tabela {TABELA_POP_CENSO}.")
+        print(f"Baixando população do Censo {ANO_CENSO} (tabela {TABELA_POP_CENSO})...")
+        dados = get_json(f"{API_SIDRA}/t/{TABELA_POP_CENSO}/n6/all/v/{var_c['id']}/p/{ANO_CENSO}")
+        (DIR_RAW / f"pop_{TABELA_POP_CENSO}_{ANO_CENSO}.json").write_text(
+            json.dumps(dados, ensure_ascii=False), encoding="utf-8")
+        df = sidra_para_df(dados)
+        df["fonte_populacao"] = f"censo_{ANO_CENSO}"
+        partes.append(df)
+
+    if not partes:
+        sys.exit("Nenhum dado de população foi baixado.")
+
+    pop = pd.concat(partes, ignore_index=True).rename(columns={
+        "Município (Código)": "co_municipio", "Ano": "ano", "Valor": "populacao"})
+    pop["co_municipio"] = pop["co_municipio"].astype(int)
+    pop["ano"] = pop["ano"].astype(int)
+    pop["populacao"] = pd.to_numeric(pop["populacao"], errors="coerce")
+    return completar_populacao(pop[["co_municipio", "ano", "populacao", "fonte_populacao"]],
+                               inicio, fim)
+
+
+def completar_populacao(pop: pd.DataFrame, inicio: int, fim: int) -> pd.DataFrame:
+    """Preenche os anos sem dado: interpolação linear no meio, valor mais próximo nas pontas."""
+    anos = sorted(set(pop["ano"]) | set(range(inicio, fim + 1)))
+    largo = (pop.pivot_table(index="co_municipio", columns="ano", values="populacao", aggfunc="first")
+                .reindex(columns=anos))
+    fonte = (pop.pivot_table(index="co_municipio", columns="ano", values="fonte_populacao",
+                             aggfunc="first")
+                .reindex(index=largo.index, columns=anos))
+
+    interp = largo.T.interpolate(method="index", limit_area="inside").T
+    fonte = fonte.mask(fonte.isna() & interp.notna(), "interpolada")
+    completo = interp.T.ffill().bfill().T
+    fonte = fonte.mask(fonte.isna() & completo.notna(), "repetida_ano_vizinho")
+
+    saida = (completo.round().stack().rename("populacao").reset_index()
+             .merge(fonte.stack().rename("fonte_populacao").reset_index(),
+                    on=["co_municipio", "ano"], how="left"))
+    saida = saida[saida["ano"].between(inicio, fim)].copy()
+    saida["populacao"] = saida["populacao"].astype("Int64")
+
+    resumo = saida.groupby(["ano", "fonte_populacao"]).size().unstack(fill_value=0)
+    print("Origem da população por ano:")
+    print(resumo.to_string())
+    return saida.reset_index(drop=True)
+
+
 # --------------------------------------------------------------------------- #
 # Transformação
 # --------------------------------------------------------------------------- #
-def transformar(bruto: pd.DataFrame, ipca: pd.Series, ano_base: int) -> pd.DataFrame:
+def transformar(bruto: pd.DataFrame, ipca: pd.Series, populacao: pd.DataFrame,
+                ano_base: int) -> pd.DataFrame:
     df = bruto.rename(columns={
         "Município (Código)": "co_municipio",
         "Município": "no_municipio",
@@ -185,14 +274,19 @@ def transformar(bruto: pd.DataFrame, ipca: pd.Series, ano_base: int) -> pd.DataF
     partes = tabela["no_municipio"].str.rsplit(" - ", n=1, expand=True)
     tabela["no_municipio"], tabela["sg_uf"] = partes[0], partes[1]
 
+    # População e PIB per capita (R$ correntes). Se a tabela do PIB já trouxer o
+    # per capita oficial, ele é mantido; senão, é calculado com a população.
+    tabela = tabela.merge(populacao, on=["co_municipio", "ano"], how="left")
+    calculado = tabela["pib_mil_reais"] * 1000 / tabela["populacao"].astype(float)
+    if "pib_per_capita" in tabela:
+        tabela["pib_per_capita"] = tabela["pib_per_capita"].fillna(calculado)
+    else:
+        tabela["pib_per_capita"] = calculado
+
     # Deflação: valores a preços constantes do ano-base
     fator = ipca[ano_base] / tabela["ano"].map(ipca)
     tabela["pib_mil_reais_real"] = tabela["pib_mil_reais"] * fator
-    if "pib_per_capita" in tabela:
-        tabela["pib_per_capita_real"] = tabela["pib_per_capita"] * fator
-    else:
-        print("AVISO: PIB per capita não veio da API; será preciso calcular "
-              "com a população (Estimativas de População, SIDRA).")
+    tabela["pib_per_capita_real"] = tabela["pib_per_capita"] * fator
 
     # Marca a mudança de metodologia populacional/série informada pelo IBGE
     tabela["flag_serie_revisavel"] = tabela["ano"] >= 2022
@@ -215,11 +309,15 @@ def validar(df: pd.DataFrame, inicio: int, fim: int) -> None:
     anos = set(df["ano"])
     faltando = sorted(set(range(inicio, fim + 1)) - anos)
     print(f"Anos ausentes: {faltando or 'nenhum'}")
+    sem_pop = df["populacao"].isna().sum()
+    print(f"Municípios-ano sem população: {sem_pop}")
+    pc = df["pib_per_capita_real"]
+    print(f"PIB per capita real: min {pc.min():,.0f} | mediana {pc.median():,.0f} | max {pc.max():,.0f}")
 
 
 # --------------------------------------------------------------------------- #
 def main():
-    parser = argparse.ArgumentParser(description="Extrai PIB municipal do IBGE (SIDRA).")
+    parser = argparse.ArgumentParser(description="Extrai PIB e população municipal do IBGE (SIDRA).")
     parser.add_argument("--inicio", type=int, default=2014)
     parser.add_argument("--fim", type=int, default=2023)
     parser.add_argument("--ano-base", type=int, default=2023,
@@ -231,7 +329,8 @@ def main():
 
     bruto = extrair_pib(args.inicio, args.fim)
     ipca = extrair_ipca(args.inicio, args.fim)
-    tratado = transformar(bruto, ipca, args.ano_base)
+    populacao = extrair_populacao(args.inicio, args.fim)
+    tratado = transformar(bruto, ipca, populacao, args.ano_base)
     validar(tratado, args.inicio, args.fim)
 
     saida = DIR_PROC / "pib_municipal.csv"

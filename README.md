@@ -12,6 +12,7 @@ Trabalho da disciplina COM11075 – Tópicos Especiais em Banco de Dados II (UFE
 | Censo Escolar (Educação Básica) | INEP | CSV |
 | PIB dos Municípios (tabela 5938) | IBGE / SIDRA | API JSON |
 | IPCA (tabela 1737), para deflacionar o PIB | IBGE / SIDRA | API JSON |
+| Estimativas de População (6579) e Censo 2022 (4709) | IBGE / SIDRA | API JSON |
 
 ## Arquitetura
 
@@ -36,14 +37,16 @@ Fontes (INEP, IBGE) → Python (etl/) → dados/raw → dados/processed → DW e
 ```bash
 python -m venv .venv
 source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install pandas requests duckdb
+pip install -r requirements.txt   # requer Python 3.10+
 
-python etl/extrair_pib_municipal.py   # PIB municipal deflacionado
-python etl/run_etl.py                 # pipeline completo (em construção)
+python etl/baixar_microdados.py       # ENEM e Censo Escolar 2014-2023 (INEP, ~25 GB em disco)
+python etl/extrair_pib_municipal.py   # PIB, população e PIB per capita deflacionado
+python etl/run_etl.py                 # transforma, carrega o DW, valida e exporta os CSVs
+python etl/run_etl.py --anos 2023     # teste rápido com um ano
 ```
 
 ## Etapas
 
 - [x] Etapa 1: bases, KPIs e modelo dimensional (`apresentacoes/ApresentacaoEtapa1.pdf`)
-- [ ] Etapa 2: Data Warehouse e ETL
+- [ ] Etapa 2: Data Warehouse e ETL (ver `docs/etapa2_dw_etl.md`)
 - [ ] Etapa 3: dashboards e documentação final

@@ -1,0 +1,4 @@
+# Requer Python 3.10 ou superior
+pandas>=2.0
+requests>=2.31
+duckdb>=1.1

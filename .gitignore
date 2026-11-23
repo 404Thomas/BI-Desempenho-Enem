@@ -9,6 +9,9 @@ dados/processed/**
 !dados/raw/README.md
 !dados/processed/README.md
 
+# CSVs exportados para o Tableau (gerados pelo etl/run_etl.py; grandes)
+dados/exports/**
+
 # Banco do DW (gerado pelo etl/run_etl.py)
 dw/*.duckdb
 dw/*.duckdb.wal
