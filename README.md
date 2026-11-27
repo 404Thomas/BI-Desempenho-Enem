@@ -25,12 +25,11 @@ Fontes (INEP, IBGE) → Python (etl/) → dados/raw → dados/processed → DW e
 | Pasta | Conteúdo |
 |---|---|
 | `dados/` | Dados brutos (`raw/`) e tratados (`processed/`); não versionados |
-| `docs/` | Documentação e perfilamento das bases |
 | `etl/` | Scripts Python de extração, transformação e carga |
 | `dw/` | Scripts SQL do Data Warehouse (DuckDB) |
 | `dashboards/` | Dashboards (Tableau Public) |
 | `apresentacoes/` | Slides de cada etapa |
-| `referencias/` | Dicionários de dados e referências |
+| `referencias/` | Dicionários de dados, referências e o diagrama do modelo multidimensional |
 
 ## Como executar
 
@@ -43,10 +42,14 @@ python etl/baixar_microdados.py       # ENEM e Censo Escolar 2014-2023 (INEP, ~2
 python etl/extrair_pib_municipal.py   # PIB, população e PIB per capita deflacionado
 python etl/run_etl.py                 # transforma, carrega o DW, valida e exporta os CSVs
 python etl/run_etl.py --anos 2023     # teste rápido com um ano
+python etl/demonstrar_carga.py        # resumo da carga (docs/etapa2/carga_resultado.md)
+python etl/gerar_exemplos.py          # exemplos antes/depois (docs/etapa2/exemplos_antes_depois.md)
 ```
+
+Os relatórios gerados pelos scripts (perfilamento, resumo da carga, exemplos antes/depois) são gravados em `docs/`, que é criada localmente e não é versionada.
 
 ## Etapas
 
 - [x] Etapa 1: bases, KPIs e modelo dimensional (`apresentacoes/ApresentacaoEtapa1.pdf`)
-- [ ] Etapa 2: Data Warehouse e ETL (ver `docs/etapa2_dw_etl.md`)
+- [x] Etapa 2: Data Warehouse e ETL (`apresentacoes/ApresentacaoEtapa2.pdf`)
 - [ ] Etapa 3: dashboards e documentação final

@@ -14,4 +14,4 @@ con = duckdb.connect("dw/bi_enem.duckdb", read_only=True)
 con.sql("SELECT * FROM meta_validacoes").show()
 ```
 
-Detalhes do modelo e das regras de transformação em `docs/etapa2_dw_etl.md`.
+O modelo multidimensional está em `referencias/modelo.png`; as regras de transformação e a demonstração da carga estão em `apresentacoes/ApresentacaoEtapa2.pdf`.

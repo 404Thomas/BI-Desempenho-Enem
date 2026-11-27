@@ -15,3 +15,7 @@ dados/exports/**
 # Banco do DW (gerado pelo etl/run_etl.py)
 dw/*.duckdb
 dw/*.duckdb.wal
+
+# Documentação de trabalho (local, não versionada). Os scripts etl/perfilar_bases_2023.py,
+# etl/demonstrar_carga.py e etl/gerar_exemplos.py escrevem seus relatórios aqui.
+docs/
