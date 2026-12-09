@@ -42,6 +42,8 @@ python etl/baixar_microdados.py       # ENEM e Censo Escolar 2014-2023 (INEP, ~2
 python etl/extrair_pib_municipal.py   # PIB, população e PIB per capita deflacionado
 python etl/run_etl.py                 # transforma, carrega o DW, valida e exporta os CSVs
 python etl/run_etl.py --anos 2023     # teste rápido com um ano
+python etl/exportar_tableau.py        # só reexporta os CSVs do Tableau a partir do DW
+python etl/baixar_malha_municipal.py  # malha dos municípios do IBGE para os mapas
 python etl/demonstrar_carga.py        # resumo da carga (docs/etapa2/carga_resultado.md)
 python etl/gerar_exemplos.py          # exemplos antes/depois (docs/etapa2/exemplos_antes_depois.md)
 ```

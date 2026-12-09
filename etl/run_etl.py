@@ -44,6 +44,8 @@ def main():
     p = argparse.ArgumentParser(description="Executa o ETL completo e (re)cria o DW em DuckDB.")
     p.add_argument("--anos", type=int, nargs="+", default=list(range(2014, 2024)))
     p.add_argument("--sem-exportar", action="store_true", help="não gera os CSVs em dados/exports/")
+    p.add_argument("--estrela", action="store_true",
+                   help="também exporta as tabelas da estrela em dados/exports/estrela/ (a fato do ENEM tem ~13 mi linhas)")
     p.add_argument("--manter-staging", action="store_true",
                    help="mantém stg_enem e stg_censo no DW (útil para depurar)")
     args = p.parse_args()
@@ -75,7 +77,7 @@ def main():
         if not args.manter_staging:
             con.execute("DROP TABLE stg_enem; DROP TABLE stg_censo")
         if not args.sem_exportar:
-            exportar(con, reg)
+            exportar(con, reg, estrela=args.estrela)
     except (ValueError, duckdb.Error) as erro:
         log.error(f"ETL interrompido: {erro}")
         con.close()
