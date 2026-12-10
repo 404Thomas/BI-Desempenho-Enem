@@ -13,25 +13,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
-  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-meta">
+      <span>COM11075 · UFES</span>
+      <span>Business Intelligence · ENEM, Censo Escolar e PIB · 2014–2023</span>
+      <a href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">Repositório no GitHub ↗</a>
+    </div>
     <a href="#inicio" class="brand">ENEM <span>×</span> Infraestrutura <span>×</span> PIB</a>
-    <nav class="nav">
-      <a href="#inicio">Início</a>
-      <a href="#dashboards">Dashboards</a>
-      <a href="#como-foi-feito">Como foi feito</a>
-      <a href="#dados">Dados e limitações</a>
-      <a href="#sobre">Sobre</a>
-      <a class="nav-gh" href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">GitHub ↗</a>
-    </nav>
   </div>
 </header>
 
@@ -40,16 +36,27 @@
   <!-- ============ INÍCIO ============ -->
   <section id="inicio" class="hero">
     <div class="wrap">
-      <p class="eyebrow">Business Intelligence · UFES · 2014–2023</p>
-      <h1>Em que medida a <em>infraestrutura das escolas</em> e o <em>contexto econômico</em> do município explicam o desempenho no ENEM?</h1>
-      <p class="lead">
-        Um projeto de BI de ponta a ponta: extração dos microdados do INEP e do IBGE, ETL em Python,
-        Data Warehouse em modelo estrela no DuckDB e dashboards interativos no Tableau Public,
-        cobrindo uma década de ENEM, Censo Escolar e PIB municipal.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#dashboards">Ver dashboards</a>
-        <a class="btn btn-ghost" href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">Repositório no GitHub ↗</a>
+      <div class="front">
+        <div class="front-lead">
+          <h1>Em que medida a <em>infraestrutura das escolas</em> e o <em>contexto econômico</em> do município explicam o desempenho no ENEM?</h1>
+          <p class="lead">
+            Um projeto de BI de ponta a ponta: extração dos microdados do INEP e do IBGE, ETL em Python,
+            Data Warehouse em modelo estrela no DuckDB e dashboards interativos no Tableau Public,
+            cobrindo uma década de ENEM, Censo Escolar e PIB municipal.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#dashboards">Ver dashboards</a>
+            <a class="btn btn-ghost" href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">Repositório no GitHub ↗</a>
+          </div>
+        </div>
+
+        <aside class="findings" aria-labelledby="findings-title">
+          <h2 id="findings-title" class="findings-title">O que os dashboards já mostram</h2>
+          <ul id="findings-list" class="findings-list">
+            <!-- preenchido por js/main.js a partir do campo `achado` de DASHBOARDS -->
+          </ul>
+          <p class="findings-note">Os achados sobre o gap público-privado, o contexto econômico, a pandemia e a evolução da infraestrutura entram quando esses dashboards forem publicados.</p>
+        </aside>
       </div>
 
       <dl class="stats">
@@ -58,27 +65,6 @@
         <div><dt>5.570</dt><dd>municípios com PIB e população</dd></div>
         <div><dt>10 anos</dt><dd>de 2014 a 2023, com a pandemia no meio</dd></div>
       </dl>
-
-      <div class="findings">
-        <h2 class="findings-title">Principais achados</h2>
-        <div class="findings-grid">
-          <!-- TODO achado: trocar pelo achado real do dashboard 1 -->
-          <article class="finding pending">
-            <span class="finding-tag">Panorama</span>
-            <p>Achado em redação a partir dos dados reais do dashboard 1.</p>
-          </article>
-          <!-- TODO achado: trocar pelo achado real do dashboard 2 -->
-          <article class="finding pending">
-            <span class="finding-tag">Infraestrutura</span>
-            <p>Achado em redação a partir dos dados reais do dashboard 2.</p>
-          </article>
-          <!-- TODO achado: trocar pelo achado real do dashboard 3 ou 5 -->
-          <article class="finding pending">
-            <span class="finding-tag">Gap e pandemia</span>
-            <p>Achado em redação a partir dos dashboards 3 e 5.</p>
-          </article>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -86,31 +72,36 @@
   <section id="dashboards" class="section">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Etapa 3</p>
         <h2>Dashboards</h2>
         <p class="section-lead">
           Cada dashboard responde a uma pergunta analítica definida na Etapa 1. Eles são interativos:
           use os filtros de ano, região e rede, e clique nos mapas para filtrar o restante do painel.
         </p>
+        <p class="pub-status"><strong id="pub-count">2 de 6 publicados</strong>; os outros estão em construção.</p>
       </header>
 
-      <div class="dash-layout">
-        <aside class="dash-toc" aria-label="Sumário dos dashboards">
-          <p class="toc-title">Sumário</p>
-          <ol id="dash-toc-list"></ol>
-        </aside>
-        <div id="dash-list" class="dash-list">
-          <!-- preenchido por js/main.js a partir de DASHBOARDS -->
-        </div>
+      <dl class="glossary" aria-label="Indicadores usados nos dashboards">
+        <div><dt>Nota média</dt><dd>média das 4 provas objetivas e da redação, de quem esteve presente nas 4 provas</dd></div>
+        <div><dt>IIE</dt><dd>Índice de Infraestrutura Escolar, de 0 a 1: média de biblioteca, laboratório de informática, laboratório de ciências, quadra e internet</dd></div>
+        <div><dt>Alto desempenho</dt><dd>nota média igual ou acima de 600</dd></div>
+        <div><dt>Gap público-privado</dt><dd>nota da rede privada menos a da pública, só em municípios com as duas</dd></div>
+        <div><dt>PIB per capita real</dt><dd>a preços de 2023, deflacionado pelo IPCA</dd></div>
+      </dl>
+
+      <nav class="dash-index" aria-label="Índice dos dashboards">
+        <ol id="dash-index-list"></ol>
+      </nav>
+
+      <div id="dash-list" class="dash-list">
+        <!-- preenchido por js/main.js a partir de DASHBOARDS -->
       </div>
     </div>
   </section>
 
   <!-- ============ COMO FOI FEITO ============ -->
-  <section id="como-foi-feito" class="section section-alt">
+  <section id="como-foi-feito" class="section">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Arquitetura</p>
         <h2>Como foi feito</h2>
         <p class="section-lead">
           Os dashboards são a última camada. Por baixo há um pipeline reexecutável que baixa os dados
@@ -154,6 +145,8 @@
             Como o ENEM só se liga ao Censo Escolar por município e rede (não por escola), as
             dimensões conformadas são o que permite cruzar desempenho, infraestrutura e economia.
           </p>
+        </div>
+        <div>
           <table class="data-table">
             <thead><tr><th>Tabela</th><th>Grão</th></tr></thead>
             <tbody>
@@ -167,11 +160,14 @@
             </tbody>
           </table>
         </div>
-        <figure class="model-fig">
-          <img src="img/modelo.png" alt="Diagrama do modelo estrela do Data Warehouse" loading="lazy">
-          <figcaption>Modelo multidimensional do Data Warehouse.</figcaption>
-        </figure>
       </div>
+
+      <figure class="model-fig">
+        <a href="img/modelo.png" target="_blank" rel="noopener" class="model-link">
+          <img src="img/modelo.png" alt="Diagrama do modelo estrela do Data Warehouse: três tabelas fato (desempenho no ENEM, infraestrutura e município) ligadas às dimensões tempo, localidade, rede e perfil" loading="lazy">
+        </a>
+        <figcaption>Modelo multidimensional do Data Warehouse. <a href="img/modelo.png" target="_blank" rel="noopener">Abrir em tamanho real ↗</a></figcaption>
+      </figure>
 
       <div class="two-col">
         <div>
@@ -207,7 +203,6 @@
   <section id="dados" class="section">
     <div class="wrap">
       <header class="section-head">
-        <p class="eyebrow">Transparência</p>
         <h2>Dados e limitações</h2>
       </header>
 
@@ -249,10 +244,9 @@
   </section>
 
   <!-- ============ SOBRE ============ -->
-  <section id="sobre" class="section section-alt">
+  <section id="sobre" class="section">
     <div class="wrap about">
       <div>
-        <p class="eyebrow">Sobre</p>
         <h2>Sobre o projeto</h2>
         <p>
           Trabalho da disciplina <strong>COM11075 – Tópicos Especiais em Banco de Dados II</strong>,
@@ -276,6 +270,15 @@
     <p>Dados públicos do INEP e do IBGE. Dashboards publicados no Tableau Public. Correlação não implica causalidade.</p>
   </div>
 </footer>
+
+<nav class="nav" aria-label="Seções">
+  <a href="#inicio">Início</a>
+  <a href="#dashboards">Dashboards</a>
+  <a href="#como-foi-feito">Como foi feito</a>
+  <a href="#dados">Dados e limitações</a>
+  <a href="#sobre">Sobre</a>
+  <a class="nav-gh" href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">GitHub ↗</a>
+</nav>
 
 </body>
 </html>
