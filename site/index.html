@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1280">
+  <title>ENEM × Infraestrutura × PIB · Business Intelligence 2014–2023</title>
+  <meta name="description" content="Projeto de Business Intelligence: em que medida a infraestrutura das escolas e o contexto econômico do município explicam o desempenho no ENEM (2014–2023)?">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ENEM × Infraestrutura × PIB (2014–2023)">
+  <meta property="og:description" content="Pipeline completo de BI: ETL em Python, Data Warehouse em DuckDB e dashboards no Tableau Public.">
+  <meta property="og:image" content="https://public.tableau.com/static/images/Bi/BiEnemxCensoxPibDashboard1/Panorama/1.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="#inicio" class="brand">ENEM <span>×</span> Infraestrutura <span>×</span> PIB</a>
+    <nav class="nav">
+      <a href="#inicio">Início</a>
+      <a href="#dashboards">Dashboards</a>
+      <a href="#como-foi-feito">Como foi feito</a>
+      <a href="#dados">Dados e limitações</a>
+      <a href="#sobre">Sobre</a>
+      <a class="nav-gh" href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ INÍCIO ============ -->
+  <section id="inicio" class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Business Intelligence · UFES · 2014–2023</p>
+      <h1>Em que medida a <em>infraestrutura das escolas</em> e o <em>contexto econômico</em> do município explicam o desempenho no ENEM?</h1>
+      <p class="lead">
+        Um projeto de BI de ponta a ponta: extração dos microdados do INEP e do IBGE, ETL em Python,
+        Data Warehouse em modelo estrela no DuckDB e dashboards interativos no Tableau Public,
+        cobrindo uma década de ENEM, Censo Escolar e PIB municipal.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#dashboards">Ver dashboards</a>
+        <a class="btn btn-ghost" href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">Repositório no GitHub ↗</a>
+      </div>
+
+      <dl class="stats">
+        <div><dt>13,3 mi</dt><dd>inscritos concluintes no ENEM</dd></div>
+        <div><dt>287.515</dt><dd>registros escola-ano do Censo Escolar</dd></div>
+        <div><dt>5.570</dt><dd>municípios com PIB e população</dd></div>
+        <div><dt>10 anos</dt><dd>de 2014 a 2023, com a pandemia no meio</dd></div>
+      </dl>
+
+      <div class="findings">
+        <h2 class="findings-title">Principais achados</h2>
+        <div class="findings-grid">
+          <!-- TODO achado: trocar pelo achado real do dashboard 1 -->
+          <article class="finding pending">
+            <span class="finding-tag">Panorama</span>
+            <p>Achado em redação a partir dos dados reais do dashboard 1.</p>
+          </article>
+          <!-- TODO achado: trocar pelo achado real do dashboard 2 -->
+          <article class="finding pending">
+            <span class="finding-tag">Infraestrutura</span>
+            <p>Achado em redação a partir dos dados reais do dashboard 2.</p>
+          </article>
+          <!-- TODO achado: trocar pelo achado real do dashboard 3 ou 5 -->
+          <article class="finding pending">
+            <span class="finding-tag">Gap e pandemia</span>
+            <p>Achado em redação a partir dos dashboards 3 e 5.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DASHBOARDS ============ -->
+  <section id="dashboards" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Etapa 3</p>
+        <h2>Dashboards</h2>
+        <p class="section-lead">
+          Cada dashboard responde a uma pergunta analítica definida na Etapa 1. Eles são interativos:
+          use os filtros de ano, região e rede, e clique nos mapas para filtrar o restante do painel.
+        </p>
+      </header>
+
+      <div class="dash-layout">
+        <aside class="dash-toc" aria-label="Sumário dos dashboards">
+          <p class="toc-title">Sumário</p>
+          <ol id="dash-toc-list"></ol>
+        </aside>
+        <div id="dash-list" class="dash-list">
+          <!-- preenchido por js/main.js a partir de DASHBOARDS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMO FOI FEITO ============ -->
+  <section id="como-foi-feito" class="section section-alt">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Arquitetura</p>
+        <h2>Como foi feito</h2>
+        <p class="section-lead">
+          Os dashboards são a última camada. Por baixo há um pipeline reexecutável que baixa os dados
+          públicos, trata, carrega um Data Warehouse e exporta tabelas agregadas para o Tableau.
+        </p>
+      </header>
+
+      <ol class="pipeline">
+        <li>
+          <span class="step-n">1</span>
+          <h3>Fontes</h3>
+          <p>INEP (ENEM, Censo Escolar) e IBGE/SIDRA (PIB, IPCA, população)</p>
+        </li>
+        <li>
+          <span class="step-n">2</span>
+          <h3>ETL em Python</h3>
+          <p>Extração, limpeza e padronização dos layouts de 10 anos</p>
+        </li>
+        <li>
+          <span class="step-n">3</span>
+          <h3>DW em DuckDB</h3>
+          <p>Modelo estrela com 3 fatos e dimensões conformadas</p>
+        </li>
+        <li>
+          <span class="step-n">4</span>
+          <h3>Marts em CSV</h3>
+          <p>Somas e contagens agregadas, validadas contra as fatos</p>
+        </li>
+        <li>
+          <span class="step-n">5</span>
+          <h3>Tableau Public</h3>
+          <p>Dashboards interativos, incorporados neste site</p>
+        </li>
+      </ol>
+
+      <div class="two-col">
+        <div>
+          <h3 class="sub">Modelo dimensional</h3>
+          <p>
+            Esquema estrela com três fatos que compartilham as dimensões Tempo, Localidade e Rede.
+            Como o ENEM só se liga ao Censo Escolar por município e rede (não por escola), as
+            dimensões conformadas são o que permite cruzar desempenho, infraestrutura e economia.
+          </p>
+          <table class="data-table">
+            <thead><tr><th>Tabela</th><th>Grão</th></tr></thead>
+            <tbody>
+              <tr><td><code>fato_desempenho_enem</code></td><td>1 inscrito concluinte do EM, por ano (~1 mi/ano)</td></tr>
+              <tr><td><code>fato_infraestrutura</code></td><td>1 escola com ensino médio em atividade, por ano</td></tr>
+              <tr><td><code>fato_municipio</code></td><td>1 município por ano (PIB, população)</td></tr>
+              <tr><td><code>dim_tempo</code></td><td>ano e período (pré, durante e pós-pandemia)</td></tr>
+              <tr><td><code>dim_localidade</code></td><td>município → UF → região</td></tr>
+              <tr><td><code>dim_rede</code></td><td>dependência administrativa × localização</td></tr>
+              <tr><td><code>dim_perfil</code></td><td>sexo, cor/raça, faixa etária, renda, escolaridade dos pais</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="model-fig">
+          <img src="img/modelo.png" alt="Diagrama do modelo estrela do Data Warehouse" loading="lazy">
+          <figcaption>Modelo multidimensional do Data Warehouse.</figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3 class="sub">Etapas do ETL</h3>
+          <ul class="checklist">
+            <li><strong>ENEM:</strong> mantém concluintes do EM com município da escola informado; ausentes entram com nota nula para permitir a taxa de presença.</li>
+            <li><strong>Censo Escolar:</strong> escolas em atividade com ensino médio; o IIE é a média de 5 itens (biblioteca, laboratório de informática, laboratório de ciências, quadra e internet), de 0 a 1.</li>
+            <li><strong>PIB:</strong> deflacionado pelo IPCA para preços de 2023; população interpolada onde não há estimativa.</li>
+            <li><strong>Reexecutável:</strong> <code>run_etl.py</code> reconstrói o banco do zero a cada execução.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Marts exportados e validações</h3>
+          <table class="data-table">
+            <thead><tr><th>Arquivo</th><th class="num">Linhas</th></tr></thead>
+            <tbody>
+              <tr><td><code>mart_municipio_rede_ano</code></td><td class="num">102.335</td></tr>
+              <tr><td><code>mart_municipio_ano</code></td><td class="num">55.700</td></tr>
+              <tr><td><code>mart_gap_municipio_ano</code></td><td class="num">14.844</td></tr>
+              <tr><td><code>mart_perfil_ano</code></td><td class="num">451.379</td></tr>
+            </tbody>
+          </table>
+          <p class="note">
+            Após a exportação, o total de inscritos (13.289.905) e de escolas (287.515) de cada mart
+            é conferido contra as tabelas fato.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DADOS E LIMITAÇÕES ============ -->
+  <section id="dados" class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">Transparência</p>
+        <h2>Dados e limitações</h2>
+      </header>
+
+      <div class="two-col">
+        <div>
+          <h3 class="sub">Fontes</h3>
+          <table class="data-table">
+            <thead><tr><th>Fonte</th><th>Origem</th><th>Formato</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/enem" target="_blank" rel="noopener">Microdados do ENEM</a></td><td>INEP</td><td>CSV</td></tr>
+              <tr><td><a href="https://www.gov.br/inep/pt-br/acesso-a-informacao/dados-abertos/microdados/censo-escolar" target="_blank" rel="noopener">Censo Escolar</a></td><td>INEP</td><td>CSV</td></tr>
+              <tr><td><a href="https://sidra.ibge.gov.br/tabela/5938" target="_blank" rel="noopener">PIB dos Municípios (5938)</a></td><td>IBGE / SIDRA</td><td>API JSON</td></tr>
+              <tr><td><a href="https://sidra.ibge.gov.br/tabela/1737" target="_blank" rel="noopener">IPCA (1737)</a></td><td>IBGE / SIDRA</td><td>API JSON</td></tr>
+              <tr><td><a href="https://sidra.ibge.gov.br/tabela/6579" target="_blank" rel="noopener">Estimativas de população (6579)</a> e <a href="https://sidra.ibge.gov.br/tabela/4709" target="_blank" rel="noopener">Censo 2022 (4709)</a></td><td>IBGE / SIDRA</td><td>API JSON</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3 class="sub">Decisões de tratamento</h3>
+          <ul class="checklist">
+            <li><strong>Somas, não médias:</strong> os marts guardam somas e contagens, e toda média no Tableau é <code>SUM(soma) / SUM(quantidade)</code>. Assim um município com 10 alunos não pesa igual a São Paulo.</li>
+            <li><strong>Valores reais:</strong> PIB per capita a preços de 2023, deflacionado pelo IPCA.</li>
+            <li><strong>Quintis por ano:</strong> IIE e PIB per capita divididos em 5 faixas dentro de cada ano.</li>
+            <li><strong>Gap público-privado:</strong> calculado só em municípios que têm as duas redes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="caveats">
+        <h3 class="sub">Limitações</h3>
+        <ul>
+          <li>O ENEM se liga ao Censo Escolar por <strong>município, rede e ano</strong>, não por escola: as comparações nota × infraestrutura são sempre entre grupos.</li>
+          <li><strong>Correlação não é causalidade.</strong> Municípios com mais infraestrutura também diferem em renda, perfil dos alunos e outros fatores.</li>
+          <li>O ENEM não é censitário: participa quem se inscreve, e a composição dos inscritos muda ao longo dos anos, principalmente na pandemia.</li>
+          <li>O IIE usa só os 5 itens de infraestrutura presentes em toda a série 2014–2023.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section id="sobre" class="section section-alt">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">Sobre</p>
+        <h2>Sobre o projeto</h2>
+        <p>
+          Trabalho da disciplina <strong>COM11075 – Tópicos Especiais em Banco de Dados II</strong>,
+          da Universidade Federal do Espírito Santo (UFES), desenvolvido em três etapas:
+          definição das bases, KPIs e modelo dimensional; construção do Data Warehouse e do ETL;
+          e dashboards com a documentação final.
+        </p>
+        <p>Desenvolvido por <strong>Thomas</strong>.</p>
+      </div>
+      <ul class="about-links">
+        <li><a href="https://github.com/404Thomas/Trabalho-Buisness-Intelligence" target="_blank" rel="noopener">Repositório do projeto ↗</a></li>
+        <li><a href="https://github.com/404Thomas" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Dados públicos do INEP e do IBGE. Dashboards publicados no Tableau Public. Correlação não implica causalidade.</p>
+  </div>
+</footer>
+
+</body>
+</html>
