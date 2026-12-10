@@ -15,8 +15,9 @@ python etl/baixar_malha_municipal.py   # malha dos municípios do IBGE, para os 
 | Arquivo | Grão | Dashboards |
 |---|---|---|
 | `mart_municipio_rede_ano.csv` | município × rede (dependência + localização) × ano | 1, 2, 5, 6 |
-| `mart_municipio_ano.csv` | município × ano, com PIB, população e quintis de IIE e de PIB per capita | 2, 4 |
+| `mart_municipio_ano.csv` | município × ano, com PIB, população e quintis de IIE e de PIB per capita | 2 |
 | `mart_gap_municipio_ano.csv` | município × ano, só onde há presentes das redes pública e privada | 3 |
+| `mart_contexto_municipio_ano.csv` | município × tipo de rede (Todas, Pública, Privada) × ano, com PIB per capita, quintil de PIB e quintil de IIE da rede | 4 |
 | `mart_perfil_ano.csv` | ano × região × tipo de rede × sexo, cor/raça, faixa etária, renda, escolaridade da mãe | 5 e painel opcional |
 | `malha_municipios.geojson` | contorno de cada município (campo `codarea` = código IBGE) | mapas municipais |
 

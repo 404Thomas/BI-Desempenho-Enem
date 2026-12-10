@@ -8,6 +8,8 @@ Os dashboards usam os MARTS (tabelas já agregadas, com rótulos):
   mart_municipio_ano.csv        município × ano, com PIB per capita e quintis de IIE e de PIB per capita
   mart_gap_municipio_ano.csv    município × ano, só onde há presentes da rede pública E da privada
   mart_perfil_ano.csv           ano × região × tipo de rede × perfil socioeconômico do participante
+  mart_contexto_municipio_ano.csv  município × tipo de rede (Todas, Pública, Privada) × ano, com
+                                PIB per capita e quintis (dashboard 4)
 
 Regra dos marts: eles guardam SOMAS e CONTAGENS, nunca médias prontas. Média de médias distorce
 (um município com 10 alunos pesaria igual a São Paulo), então no Tableau toda média é
@@ -164,6 +166,50 @@ WHERE g.qt_presentes_publica > 0 AND g.qt_presentes_privada > 0
 ORDER BY t.ano, l.co_municipio_ibge
 """
 
+# Contexto econômico (dashboard 4): uma linha por município × tipo de rede × ano, em que tipo_rede é
+# "Todas" (soma das redes), "Pública" ou "Privada". Assim a nota do município pode ser comparada só
+# entre escolas públicas, sem o efeito de composição (municípios ricos têm mais alunos da rede privada).
+# No Tableau, filtre UM valor de tipo_rede por vez: "Todas" já contém as outras duas.
+# quintil_pib_per_capita é do município (igual em todas as redes, igual ao mart_municipio_ano);
+# quintil_iie_rede é calculado por ano E por tipo de rede, com o IIE das escolas daquela rede.
+SQL_CONTEXTO_MUNICIPIO_ANO = f"""
+WITH enem AS (
+    SELECT f.sk_tempo, f.sk_localidade, coalesce(r.tipo_rede, 'Todas') AS tipo_rede, {ENEM_MEDIDAS}
+    FROM fato_desempenho_enem f
+    JOIN dim_rede r ON r.sk_rede = f.sk_rede
+    GROUP BY GROUPING SETS ((f.sk_tempo, f.sk_localidade, r.tipo_rede), (f.sk_tempo, f.sk_localidade))
+),
+infra AS (
+    SELECT i.sk_tempo, i.sk_localidade, coalesce(r.tipo_rede, 'Todas') AS tipo_rede, {INFRA_MEDIDAS}
+    FROM fato_infraestrutura i
+    JOIN dim_rede r ON r.sk_rede = i.sk_rede
+    GROUP BY GROUPING SETS ((i.sk_tempo, i.sk_localidade, r.tipo_rede), (i.sk_tempo, i.sk_localidade))
+),
+municipio AS (
+    SELECT m.sk_tempo, m.sk_localidade, m.populacao, m.pib_per_capita_real,
+           CASE WHEN m.pib_per_capita_real IS NOT NULL THEN
+                ceil(5 * cume_dist() OVER (PARTITION BY m.sk_tempo, m.pib_per_capita_real IS NOT NULL
+                                          ORDER BY m.pib_per_capita_real))::INTEGER END AS quintil_pib_per_capita
+    FROM fato_municipio m
+),
+x AS (
+    SELECT *, soma_iie / nullif(qt_escolas_com_iie, 0) AS iie_rede
+    FROM enem FULL OUTER JOIN infra USING (sk_tempo, sk_localidade, tipo_rede)
+)
+SELECT t.ano, t.periodo, {COLS_LOCAL}, x.tipo_rede,
+       m.populacao, m.pib_per_capita_real, m.quintil_pib_per_capita,
+       {COLS_ENEM},
+       {COLS_INFRA},
+       CASE WHEN x.iie_rede IS NOT NULL THEN
+            ceil(5 * cume_dist() OVER (PARTITION BY x.sk_tempo, x.tipo_rede, x.iie_rede IS NOT NULL
+                                      ORDER BY x.iie_rede))::INTEGER END AS quintil_iie_rede
+FROM x
+JOIN dim_tempo t      ON t.sk_tempo = x.sk_tempo
+JOIN dim_localidade l ON l.sk_localidade = x.sk_localidade
+LEFT JOIN municipio m ON m.sk_tempo = x.sk_tempo AND m.sk_localidade = x.sk_localidade
+ORDER BY t.ano, l.co_municipio_ibge, x.tipo_rede
+"""
+
 SQL_PERFIL_ANO = f"""
 SELECT t.ano, t.periodo, l.no_regiao, r.tipo_rede,
        p.sexo, p.cor_raca, p.faixa_etaria, p.faixa_renda, p.escolaridade_mae,
@@ -183,9 +229,11 @@ ORDER BY ALL
 
 MARTS = [
     ("mart_municipio_rede_ano", SQL_MUNICIPIO_REDE_ANO, "município × rede × ano (dashboards 1, 2, 5, 6)"),
-    ("mart_municipio_ano", SQL_MUNICIPIO_ANO, "município × ano com quintis (dashboards 2 e 4)"),
+    ("mart_municipio_ano", SQL_MUNICIPIO_ANO, "município × ano com quintis (dashboard 2)"),
     ("mart_gap_municipio_ano", SQL_GAP_MUNICIPIO_ANO, "gap público-privado por município (dashboard 3)"),
     ("mart_perfil_ano", SQL_PERFIL_ANO, "perfil socioeconômico (dashboard 5 e painel opcional)"),
+    ("mart_contexto_municipio_ano", SQL_CONTEXTO_MUNICIPIO_ANO,
+     "município × rede (Todas/Pública/Privada) × ano, com quintis (dashboard 4)"),
 ]
 
 
@@ -218,14 +266,17 @@ def conferir_marts(con) -> None:
     """Os totais dos marts precisam bater com as fatos (garante que nenhuma linha se perdeu nos joins)."""
     checagens = [
         ("inscritos", "SELECT count(*) FROM fato_desempenho_enem",
-         ["mart_municipio_rede_ano", "mart_municipio_ano", "mart_perfil_ano"], "qt_inscritos_concluintes"),
+         ["mart_municipio_rede_ano", "mart_municipio_ano", "mart_perfil_ano",
+          "mart_contexto_municipio_ano"], "qt_inscritos_concluintes"),
         ("escolas", "SELECT count(*) FROM fato_infraestrutura",
-         ["mart_municipio_rede_ano", "mart_municipio_ano"], "qt_escolas_em"),
+         ["mart_municipio_rede_ano", "mart_municipio_ano", "mart_contexto_municipio_ano"], "qt_escolas_em"),
     ]
     for rotulo, sql_fato, marts, coluna in checagens:
         esperado = contar(con, sql_fato)
         for mart in marts:
-            obtido = contar(con, f"SELECT coalesce(sum({coluna}), 0) FROM {mart}")
+            # no mart de contexto, "Todas" já soma as redes: confere só essas linhas
+            filtro = " WHERE tipo_rede = 'Todas'" if mart == "mart_contexto_municipio_ano" else ""
+            obtido = contar(con, f"SELECT coalesce(sum({coluna}), 0) FROM {mart}{filtro}")
             if obtido != esperado:
                 log.warning(f"AVISO {mart}: total de {rotulo} {obtido:,} difere da fato ({esperado:,})")
             else:
