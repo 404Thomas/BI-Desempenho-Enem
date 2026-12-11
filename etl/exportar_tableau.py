@@ -10,6 +10,7 @@ Os dashboards usam os MARTS (tabelas já agregadas, com rótulos):
   mart_perfil_ano.csv           ano × região × tipo de rede × perfil socioeconômico do participante
   mart_contexto_municipio_ano.csv  município × tipo de rede (Todas, Pública, Privada) × ano, com
                                 PIB per capita e quintis (dashboard 4)
+  mart_pandemia_uf_ano.csv      ano × UF × rede (dependência + localização) × faixa de renda (dashboard 5)
 
 Regra dos marts: eles guardam SOMAS e CONTAGENS, nunca médias prontas. Média de médias distorce
 (um município com 10 alunos pesaria igual a São Paulo), então no Tableau toda média é
@@ -227,13 +228,36 @@ GROUP BY ALL
 ORDER BY ALL
 """
 
+# Efeito da pandemia (dashboard 5): presença e nota por UF, rede e faixa de renda, numa fonte só,
+# para que os filtros de região, UF, rede, localização e renda valham para todos os gráficos.
+# A renda (Q006, em salários mínimos do ano da prova) vai agrupada em 4 faixas + "Não informado":
+# com as 17 faixas originais o arquivo e os gráficos ficariam fragmentados demais.
+SQL_PANDEMIA_UF_ANO = f"""
+SELECT t.ano, t.periodo, l.sg_uf, l.no_uf, l.no_regiao,
+       r.dependencia_adm, r.tipo_rede, r.localizacao,
+       CASE WHEN p.cd_faixa_renda IN ('A', 'B')                          THEN '1. Até 1 SM'
+            WHEN p.cd_faixa_renda IN ('C', 'D', 'E', 'F')                THEN '2. De 1 a 3 SM'
+            WHEN p.cd_faixa_renda IN ('G', 'H', 'I', 'J', 'K', 'L', 'M') THEN '3. De 3 a 10 SM'
+            WHEN p.cd_faixa_renda IN ('N', 'O', 'P', 'Q')                THEN '4. Mais de 10 SM'
+            ELSE '5. Não informado' END AS faixa_renda_grupo,
+       {ENEM_MEDIDAS}
+FROM fato_desempenho_enem f
+JOIN dim_tempo t      ON t.sk_tempo = f.sk_tempo
+JOIN dim_localidade l ON l.sk_localidade = f.sk_localidade
+JOIN dim_rede r       ON r.sk_rede = f.sk_rede
+JOIN dim_perfil p     ON p.sk_perfil = f.sk_perfil
+GROUP BY ALL
+ORDER BY ALL
+"""
+
 MARTS = [
     ("mart_municipio_rede_ano", SQL_MUNICIPIO_REDE_ANO, "município × rede × ano (dashboards 1, 2, 5, 6)"),
     ("mart_municipio_ano", SQL_MUNICIPIO_ANO, "município × ano com quintis (dashboard 2)"),
     ("mart_gap_municipio_ano", SQL_GAP_MUNICIPIO_ANO, "gap público-privado por município (dashboard 3)"),
-    ("mart_perfil_ano", SQL_PERFIL_ANO, "perfil socioeconômico (dashboard 5 e painel opcional)"),
+    ("mart_perfil_ano", SQL_PERFIL_ANO, "perfil socioeconômico (painel opcional)"),
     ("mart_contexto_municipio_ano", SQL_CONTEXTO_MUNICIPIO_ANO,
      "município × rede (Todas/Pública/Privada) × ano, com quintis (dashboard 4)"),
+    ("mart_pandemia_uf_ano", SQL_PANDEMIA_UF_ANO, "UF × rede × faixa de renda × ano (dashboard 5)"),
 ]
 
 
@@ -267,7 +291,7 @@ def conferir_marts(con) -> None:
     checagens = [
         ("inscritos", "SELECT count(*) FROM fato_desempenho_enem",
          ["mart_municipio_rede_ano", "mart_municipio_ano", "mart_perfil_ano",
-          "mart_contexto_municipio_ano"], "qt_inscritos_concluintes"),
+          "mart_contexto_municipio_ano", "mart_pandemia_uf_ano"], "qt_inscritos_concluintes"),
         ("escolas", "SELECT count(*) FROM fato_infraestrutura",
          ["mart_municipio_rede_ano", "mart_municipio_ano", "mart_contexto_municipio_ano"], "qt_escolas_em"),
     ]

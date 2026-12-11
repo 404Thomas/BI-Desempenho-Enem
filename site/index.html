@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="ENEM × Infraestrutura × PIB (2014–2023)">
   <meta property="og:description" content="Pipeline completo de BI: ETL em Python, Data Warehouse em DuckDB e dashboards no Tableau Public.">
-  <meta property="og:image" content="https://public.tableau.com/static/images/Bi/BiEnemxCensoxPibDashboard1/Panorama/1.png">
+  <meta property="og:image" content="https://public.tableau.com/views/BiEnemxCensoxPibDashboard3/Panorama.png?:display_static_image=y&amp;:showVizHome=n">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,6 @@
           <ul id="findings-list" class="findings-list">
             <!-- preenchido por js/main.js a partir do campo `achado` de DASHBOARDS -->
           </ul>
-          <p class="findings-note">Os achados sobre o gap público-privado, o contexto econômico, a pandemia e a evolução da infraestrutura entram quando esses dashboards forem publicados.</p>
         </aside>
       </div>
 
@@ -76,8 +75,9 @@
         <p class="section-lead">
           Cada dashboard responde a uma pergunta analítica definida na Etapa 1. Eles são interativos:
           use os filtros de ano, região e rede, e clique nos mapas para filtrar o restante do painel.
+          Abaixo de cada um, os bastidores da análise: hipóteses testadas, anomalias encontradas e decisões tomadas.
         </p>
-        <p class="pub-status"><strong id="pub-count">2 de 6 publicados</strong>; os outros estão em construção.</p>
+        <p class="pub-status" hidden><strong id="pub-count">6 de 6 publicados</strong>; os outros estão em construção.</p>
       </header>
 
       <dl class="glossary" aria-label="Indicadores usados nos dashboards">
@@ -188,6 +188,8 @@
               <tr><td><code>mart_municipio_ano</code></td><td class="num">55.700</td></tr>
               <tr><td><code>mart_gap_municipio_ano</code></td><td class="num">14.844</td></tr>
               <tr><td><code>mart_perfil_ano</code></td><td class="num">451.379</td></tr>
+              <tr><td><code>mart_contexto_municipio_ano</code></td><td class="num">127.320</td></tr>
+              <tr><td><code>mart_pandemia_uf_ano</code></td><td class="num">6.951</td></tr>
             </tbody>
           </table>
           <p class="note">
@@ -225,7 +227,8 @@
           <ul class="checklist">
             <li><strong>Somas, não médias:</strong> os marts guardam somas e contagens, e toda média no Tableau é <code>SUM(soma) / SUM(quantidade)</code>. Assim um município com 10 alunos não pesa igual a São Paulo.</li>
             <li><strong>Valores reais:</strong> PIB per capita a preços de 2023, deflacionado pelo IPCA.</li>
-            <li><strong>Quintis por ano:</strong> IIE e PIB per capita divididos em 5 faixas dentro de cada ano.</li>
+            <li><strong>Média ponderada ou simples, conforme a pergunta:</strong> quando a pergunta é sobre alunos (painéis 1, 3 e 5), a média é ponderada pelos presentes; quando é sobre municípios (painéis 2 e 4), cada município pesa igual. Sem isso, as capitais, que juntam muitas escolas e têm IIE médio, puxavam os quintis do meio.</li>
+            <li><strong>Quintis por ano, sem separar empates:</strong> IIE e PIB per capita divididos em 5 faixas dentro de cada ano com <code>ceil(5 × cume_dist)</code>. A primeira versão usava <code>NTILE</code>, que espalhava municípios com o mesmo IIE (vários têm exatamente 1,0) entre quintis diferentes e deixava o Q5 abaixo do Q3 por erro de cálculo. Por isso os quintis não têm exatamente 20% cada.</li>
             <li><strong>Gap público-privado:</strong> calculado só em municípios que têm as duas redes.</li>
           </ul>
         </div>
@@ -237,7 +240,8 @@
           <li>O ENEM se liga ao Censo Escolar por <strong>município, rede e ano</strong>, não por escola: as comparações nota × infraestrutura são sempre entre grupos.</li>
           <li><strong>Correlação não é causalidade.</strong> Municípios com mais infraestrutura também diferem em renda, perfil dos alunos e outros fatores.</li>
           <li>O ENEM não é censitário: participa quem se inscreve, e a composição dos inscritos muda ao longo dos anos, principalmente na pandemia.</li>
-          <li>O IIE usa só os 5 itens de infraestrutura presentes em toda a série 2014–2023.</li>
+          <li>O IIE usa só os 5 itens de infraestrutura presentes em toda a série 2014–2023. Como são itens de sim/não, o índice bate no teto quando a escola tem todos e deixa de diferenciar: é por isso que a nota cai no 5º quintil de IIE.</li>
+          <li>Nos microdados de 2014, cerca de 60 mil concluintes de vários estados aparecem ligados a escolas privadas de Brasília. Os dados foram mantidos como o INEP publicou; o painel do gap abre em 2015.</li>
         </ul>
       </div>
     </div>
