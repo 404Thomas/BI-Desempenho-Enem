@@ -70,10 +70,6 @@ const DASHBOARDS = [
         p: "O gap do DF em 2014 saía em −30, com a pública 30 pontos acima da privada. Nos microdados brutos, 70.087 concluintes aparecem ligados a escolas privadas de Brasília, mas só 9.525 fizeram a prova no DF; os outros fizeram em todo o país (9.880 em SP, 6.581 em MG, 5.332 na BA etc.). Em 2015 o padrão é normal: 8.977 concluintes, 8.813 com prova no DF. Uns 60 mil alunos do país inteiro foram registrados numa escola de Brasília em 2014.",
       },
       {
-        t: "Por que o painel começa em 2015",
-        p: "Havia uma correção pronta no ETL (manter só quem fez a prova na UF da escola), mas a decisão foi <strong>não aplicá-la</strong>: os dados ficam como o INEP publicou e a anomalia é explicada no painel. Para o DF não dominar a escala, o ano inicial padrão é 2015; quem quiser ainda pode escolher 2014.",
-      },
-      {
         t: "O aumento não vale para todas as áreas",
         p: "Entre 2015 e 2023 o gap <strong>caiu</strong> em Ciências da Natureza (de 74 para 68) e em Linguagens (de 60 para 49). O aumento da média geral vem de Matemática (106 → 113) e, sobretudo, da Redação (121 → 164). Isso aparece trocando o parâmetro Área no painel.",
       },
@@ -92,10 +88,6 @@ const DASHBOARDS = [
       "Com PIB parecido, a infraestrutura acrescenta pouco: de 11 a 37 pontos por 1,0 de IIE, conforme a faixa de PIB, e diferente de zero (p < 0,05) só no Q3 e no Q5.",
     ],
     notas: [
-      {
-        t: "Por que um mart próprio",
-        p: "Município rico tem, proporcionalmente, mais alunos de escola privada. Juntando as redes, parte do “efeito do PIB” seria só a mistura de redes. Por isso o painel compara uma rede de cada vez, com a pública como padrão, e o quintil de IIE é calculado entre as escolas da rede escolhida.",
-      },
       {
         t: "Lendo o mapa de calor célula a célula",
         p: "Em 2023, na rede pública, com municípios de 50+ presentes: na mesma linha (PIB parecido), ir do pior ao 4º quintil de IIE acrescenta de 12 a 28 pontos; na mesma coluna (infraestrutura parecida), ir do quintil mais pobre ao mais rico acrescenta de 34 a 56. Nenhuma média vem de poucos casos: a menor célula tem 27 municípios.",
