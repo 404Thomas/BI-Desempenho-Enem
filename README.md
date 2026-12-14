@@ -29,7 +29,7 @@ Fontes (INEP, IBGE) → Python (etl/) → dados/raw → dados/processed → DW e
 | `dw/` | Scripts SQL do Data Warehouse (DuckDB) |
 | `dashboards/` | Dashboards (Tableau Public) |
 | `apresentacoes/` | Slides de cada etapa |
-| `referencias/` | Dicionários de dados, referências e o diagrama do modelo multidimensional |
+| `referencias/` | Diagrama do modelo multidimensional do DW |
 
 ## Como executar
 
