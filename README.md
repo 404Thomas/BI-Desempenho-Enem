@@ -54,4 +54,4 @@ Os relatórios gerados pelos scripts (perfilamento, resumo da carga, exemplos an
 
 - [x] Etapa 1: bases, KPIs e modelo dimensional (`apresentacoes/ApresentacaoEtapa1.pdf`)
 - [x] Etapa 2: Data Warehouse e ETL (`apresentacoes/ApresentacaoEtapa2.pdf`)
-- [ ] Etapa 3: dashboards e documentação final
+- [x] Etapa 3: dashboards e documentação final
