@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "title": "Design System: ENEM × Infraestrutura × PIB",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Tinta de Jornal", "canonical": "#121212", "tonalRamp": ["#121212", "#262626", "#363636", "#5a5a5a", "#7a7a7a", "#a3a3a3", "#dfdfdf", "#f7f7f7"] },
+      "link-blue": { "role": "secondary", "displayName": "Azul de Link", "canonical": "#326891", "tonalRamp": ["oklch(25% 0.05 245)", "oklch(35% 0.07 245)", "oklch(45% 0.085 245)", "oklch(49% 0.09 245)", "oklch(60% 0.08 245)", "oklch(72% 0.06 245)", "oklch(84% 0.035 245)", "oklch(95% 0.012 245)"] },
+      "tableau-blue": { "role": "tertiary", "displayName": "Azul Tableau", "canonical": "#4e79a7", "tonalRamp": ["oklch(25% 0.05 255)", "oklch(35% 0.07 255)", "oklch(45% 0.08 255)", "oklch(56% 0.085 255)", "oklch(65% 0.075 255)", "oklch(75% 0.055 255)", "oklch(86% 0.03 255)", "oklch(95% 0.012 255)"] },
+      "tableau-teal": { "role": "tertiary", "displayName": "Verde-água Tableau", "canonical": "#76b7b2" },
+      "tableau-mint": { "role": "tertiary", "displayName": "Menta Tableau", "canonical": "#bfe3da" },
+      "warn-ochre": { "role": "tertiary", "displayName": "Ocre de Aviso", "canonical": "#8a4f0f", "tonalRamp": ["oklch(25% 0.05 60)", "oklch(35% 0.075 60)", "oklch(46% 0.095 60)", "oklch(56% 0.1 60)", "oklch(66% 0.09 65)", "oklch(76% 0.07 70)", "oklch(87% 0.04 75)", "oklch(96% 0.015 80)"] },
+      "paper": { "role": "neutral", "displayName": "Papel", "canonical": "#ffffff" },
+      "paper-soft": { "role": "neutral", "displayName": "Papel Suave", "canonical": "#f7f7f7" },
+      "ink-2": { "role": "neutral", "displayName": "Tinta 2", "canonical": "#363636" },
+      "ink-3": { "role": "neutral", "displayName": "Tinta 3", "canonical": "#5a5a5a" },
+      "hairline": { "role": "neutral", "displayName": "Fio Fino", "canonical": "#dfdfdf" },
+      "rule": { "role": "neutral", "displayName": "Fio de Tinta", "canonical": "#121212" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Só o nome do projeto no masthead." },
+      "headline-hero": { "displayName": "Headline Hero", "purpose": "A pergunta de negócio na primeira dobra." },
+      "headline": { "displayName": "Headline", "purpose": "Título de cada seção." },
+      "title": { "displayName": "Title", "purpose": "Título de cada dashboard." },
+      "stat": { "displayName": "Stat", "purpose": "Números da faixa de destaques." },
+      "lead": { "displayName": "Lead", "purpose": "Parágrafo de abertura das seções, até 68ch." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido." },
+      "label": { "displayName": "Label", "purpose": "Navegação, rótulos, metadados, glossário." },
+      "kicker": { "displayName": "Kicker", "purpose": "Cabeçalhos de tabela, títulos dos bastidores e selo; único uso de caixa-alta." },
+      "caption": { "displayName": "Caption", "purpose": "Tabelas, legendas e notas." }
+    },
+    "shadows": [
+      { "name": "floating", "value": "0 8px 28px rgba(18,18,18,.14), 0 1px 3px rgba(18,18,18,.08)", "purpose": "Menu fixo no rodapé." },
+      { "name": "overlay", "value": "0 10px 32px rgba(18,18,18,.1)", "purpose": "Painel de aviso quando um dashboard não carrega." },
+      { "name": "over-image", "value": "0 8px 24px rgba(18,18,18,.2)", "purpose": "Botão de carregar o dashboard sobre a prévia estática." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Todas as transições de cor e sublinhado (0.2–0.35s)." }
+    ],
+    "breakpoints": [
+      { "name": "min-desktop", "value": "1200px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal, como ver os dashboards ou carregar um painel.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Ver dashboards</a>",
+      "css": ".ds-btn { display: inline-block; padding: 11px 20px; border-radius: 3px; font: 700 14px/1.2 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; text-decoration: none; transition: background-color .2s cubic-bezier(.16,1,.3,1), color .2s cubic-bezier(.16,1,.3,1); } .ds-btn-primary { background: #121212; color: #fff; border: 1px solid #121212; } .ds-btn-primary:hover { background: #3a3a3a; } .ds-btn:focus-visible { outline: 2px solid #4e79a7; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botão fantasma",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Ação secundária, como o link para o repositório.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Repositório no GitHub ↗</a>",
+      "css": ".ds-btn-ghost { display: inline-block; padding: 11px 20px; border-radius: 3px; font: 700 14px/1.2 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; text-decoration: none; border: 1px solid #121212; color: #121212; background: #fff; transition: background-color .2s cubic-bezier(.16,1,.3,1); } .ds-btn-ghost:hover { background: #f7f7f7; } .ds-btn-ghost:focus-visible { outline: 2px solid #4e79a7; outline-offset: 3px; }"
+    },
+    {
+      "name": "Menu flutuante",
+      "kind": "nav",
+      "refersTo": "nav-floating",
+      "description": "Navegação principal em pílula, fixa no rodapé.",
+      "html": "<nav class=\"ds-nav\"><a class=\"is-active\" href=\"#\">Início</a><a href=\"#\">Dashboards</a><a href=\"#\">Como foi feito</a><a href=\"#\">Dados e limitações</a><a class=\"ds-nav-gh\" href=\"#\">GitHub ↗</a></nav>",
+      "css": ".ds-nav { display: inline-flex; align-items: center; height: 48px; padding: 0 8px; background: rgba(255,255,255,.96); border: 1px solid #121212; border-radius: 999px; box-shadow: 0 8px 28px rgba(18,18,18,.14), 0 1px 3px rgba(18,18,18,.08); white-space: nowrap; } .ds-nav a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 14px; font: 600 13px/1 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; color: #5a5a5a; text-decoration: none; transition: color .2s cubic-bezier(.16,1,.3,1); } .ds-nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 2px; background: #121212; transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.16,1,.3,1); } .ds-nav a:hover, .ds-nav a.is-active { color: #121212; } .ds-nav a.is-active::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 2px solid #4e79a7; outline-offset: -6px; border-radius: 999px; } .ds-nav-gh { margin-left: 6px; color: #121212 !important; border-left: 1px solid #dfdfdf; } .ds-nav-gh::after { display: none; }"
+    },
+    {
+      "name": "Índice dos dashboards",
+      "kind": "nav",
+      "refersTo": "dash-index",
+      "description": "Barra fixa no topo com o número e o nome de cada painel.",
+      "html": "<ol class=\"ds-index\"><li><a class=\"is-active\" href=\"#\"><span class=\"ds-idx-n\">1</span>Panorama</a></li><li><a href=\"#\"><span class=\"ds-idx-n\">2</span>Infraestrutura</a></li><li><a href=\"#\"><span class=\"ds-idx-n\">3</span>Gap</a></li></ol>",
+      "css": ".ds-index { list-style: none; margin: 0; padding: 0; height: 46px; display: flex; justify-content: center; gap: 4px; background: rgba(255,255,255,.96); border-bottom: 1px solid #dfdfdf; } .ds-index a { display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; font: 600 13px/1 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; color: #363636; text-decoration: none; box-shadow: inset 0 -3px 0 transparent; transition: color .2s cubic-bezier(.16,1,.3,1), box-shadow .25s cubic-bezier(.16,1,.3,1); } .ds-index a:hover { color: #121212; } .ds-index a.is-active { color: #121212; box-shadow: inset 0 -3px 0 #121212; } .ds-index a:focus-visible { outline: 2px solid #4e79a7; outline-offset: -4px; } .ds-idx-n { font: 700 13px/1 'Source Serif 4', Georgia, serif; font-variant-numeric: tabular-nums; color: #5a5a5a; } .ds-index a.is-active .ds-idx-n { color: #121212; }"
+    },
+    {
+      "name": "Faixa de números",
+      "kind": "custom",
+      "refersTo": "stat",
+      "description": "Números em destaque na primeira página, separados por fios.",
+      "html": "<dl class=\"ds-stats\"><div><dt>13,3 mi</dt><dd>inscritos concluintes no ENEM</dd></div><div><dt>287.515</dt><dd>registros escola-ano do Censo Escolar</dd></div><div><dt>5.570</dt><dd>municípios com PIB e população</dd></div><div><dt>10 anos</dt><dd>de 2014 a 2023</dd></div></dl>",
+      "css": ".ds-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 20px 0; border-top: 1px solid #121212; border-bottom: 1px solid #dfdfdf; } .ds-stats div { padding: 0 24px 0 0; } .ds-stats div + div { padding-left: 24px; border-left: 1px solid #dfdfdf; } .ds-stats dt { font: 700 38px/1 'Source Serif 4', Georgia, serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums; color: #121212; } .ds-stats dd { margin: 8px 0 0; color: #5a5a5a; font: 400 14px/1.4 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; }"
+    },
+    {
+      "name": "Tabela de dados",
+      "kind": "custom",
+      "refersTo": "caption",
+      "description": "Tabela em sans, com fios finos, cabeçalho em kicker e números tabulares à direita.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Arquivo</th><th class=\"num\">Linhas</th></tr></thead><tbody><tr><td>mart_municipio_rede_ano</td><td class=\"num\">102.335</td></tr><tr><td>mart_municipio_ano</td><td class=\"num\">55.700</td></tr></tbody></table>",
+      "css": ".ds-table { width: 100%; border-collapse: collapse; font: 400 14px/1.45 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; color: #121212; } .ds-table th, .ds-table td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid #dfdfdf; } .ds-table th { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #5a5a5a; border-bottom: 1px solid #121212; } .ds-table .num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }"
+    },
+    {
+      "name": "Selo de status",
+      "kind": "chip",
+      "refersTo": "badge-soon",
+      "description": "Marca de painel em construção.",
+      "html": "<span class=\"ds-badge\">Em construção</span>",
+      "css": ".ds-badge { display: inline-block; white-space: nowrap; font: 700 11px/1 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #8a4f0f; border: 1px solid currentColor; padding: 4px 7px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Primeira Página",
+    "overview": "O site é diagramado como a primeira página de um jornal impresso de referência. Tem um masthead com fio duplo, uma manchete em serifa forte, uma coluna lateral com os achados e uma faixa de números. Abaixo, as seções são separadas por fios de tinta, não por caixas. A hierarquia vem do tipo, do fio e do espaço em branco. Papel branco e tinta preta fazem quase todo o trabalho.\n\nA cor pertence aos dados. A paleta Tableau 10 dos dashboards entra na página só em marcas de dados (número de etapa, marcador de lista, seleção) e no anel de foco, de modo que o olho associa cor a informação. A interface ao redor fica em preto, cinza e branco, precisa e contida, para não competir com os painéis incorporados.\n\nA densidade é de jornal: colunas largas no desktop (1200px de conteúdo, a largura exata dos dashboards), texto corrido com medida de 68ch e muitos fios finos organizando tabelas, glossário e índices. O sistema não usa cartões arredondados, gradientes decorativos nem ilustração.",
+    "keyCharacteristics": [
+      "Masthead centrado com fio duplo grosso e fino (`3px double`), repetido no rodapé.",
+      "Serifa (Source Serif 4) para manchetes, números e texto corrido; sans (Libre Franklin) para rótulos, metadados, tabelas e navegação.",
+      "Estrutura por fios: tinta (#121212) para abrir blocos, cinza claro (#dfdfdf) para subdividir.",
+      "Cor só em dados e foco; a interface é monocromática.",
+      "Superfícies planas. Só o que flutua sobre o conteúdo leva sombra."
+    ],
+    "rules": [
+      { "name": "The Color Is Data Rule", "body": "As cores da paleta Tableau aparecem só em marcas de dados e no foco, nunca em fundos, botões ou títulos. Se um elemento colorido não representa um dado nem um foco, ele deve ser em tinta.", "section": "colors" },
+      { "name": "The No Tinted Section Rule", "body": "Não existem faixas de fundo coloridas ou cinzas para separar seções. A separação é sempre um fio (`border-top: 1px solid` tinta) mais espaço.", "section": "colors" },
+      { "name": "The Serif Carries Meaning Rule", "body": "Tudo o que é conteúdo (manchete, número, frase de achado, texto) é serifado. A sans fica com o que é aparato (rótulo, tabela, navegação, legenda). Um número em destaque nunca vai em sans.", "section": "typography" },
+      { "name": "The Tabular Numbers Rule", "body": "Números em colunas usam `tabular-nums` e alinhamento à direita. Números de destaque usam `lining-nums`. Os valores seguem o formato pt-BR (13,3 mi; 287.515).", "section": "typography" },
+      { "name": "The Only What Floats Rule", "body": "Uma superfície só ganha sombra se estiver de fato sobre outro conteúdo (fixa, sobreposta ou sobre imagem). Blocos, tabelas, cartões e seções no fluxo da página são planos e se separam por fios.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do separar seções e blocos com um fio de tinta de 1px (#121212) e subdividir com fio fino (#dfdfdf).",
+      "Do manter manchetes, números e texto em Source Serif 4, e rótulos, tabelas e navegação em Libre Franklin.",
+      "Do usar a paleta Tableau só em marcas de dados e no anel de foco azul (`2px solid`, offset 3px).",
+      "Do alinhar tudo à coluna de 1200px dos dashboards e recuar leitura e notas em 80px sob o título do painel.",
+      "Do manter o texto corrido em no máximo 68ch e usar `tabular-nums` em colunas numéricas.",
+      "Do respeitar `prefers-reduced-motion`: sem rolagem suave e sem transições."
+    ],
+    "donts": [
+      "Don't usar cartões com cantos arredondados, fundos cinzas ou coloridos para agrupar conteúdo; o agrupamento é feito por fio e espaço.",
+      "Don't pôr sombra em elementos que estão no fluxo da página (The Only What Floats Rule).",
+      "Don't usar azul, verde-água ou menta em botões, títulos ou fundos de seção.",
+      "Don't pôr números de destaque ou manchetes em sans.",
+      "Don't usar caixa-alta fora dos kickers (cabeçalho de tabela, título dos bastidores, selo).",
+      "Don't animar com deslocamento, escala ou bounce; as transições mudam só cor e sublinhado."
+    ]
+  }
+}
