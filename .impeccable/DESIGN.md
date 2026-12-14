@@ -17,9 +17,9 @@ colors:
 typography:
   display:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "56px"
+    fontSize: "40px"
     fontWeight: 700
-    lineHeight: 1
+    lineHeight: 1.1
     letterSpacing: "-0.02em"
   headline-hero:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
@@ -41,7 +41,7 @@ typography:
     letterSpacing: "-0.012em"
   stat:
     fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
-    fontSize: "38px"
+    fontSize: "34px"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "-0.02em"
@@ -175,11 +175,11 @@ Monocromia de papel e tinta, com a paleta Tableau 10 dos dashboards reservada à
 **Character:** Uma serifa de texto com tamanho óptico, firme nas manchetes e confortável no corpo, contra uma grotesca americana de jornal para todo o aparato: rótulos, tabelas, navegação. O par reproduz a divisão clássica de redação entre texto e paratexto.
 
 ### Hierarchy
-- **Display** (700, 56px, 1): só o nome do projeto no masthead. A segunda parte do nome vai em itálico 400, em Tinta 3.
+- **Display** (700, 40px, 1.1): só o nome do projeto no masthead. Fica menor que a manchete de propósito, para não haver duas manchetes competindo. A segunda parte do nome vai em itálico 400, em Tinta 3.
 - **Headline Hero** (700, 52px, 1.1): a pergunta de negócio na primeira dobra. Ênfase em itálico 600.
 - **Headline** (700, 42px, 1.12): título de cada seção.
 - **Title** (700, 32px, 1.18): título de cada dashboard, precedido do número do painel em serifa 400 de 48px em Tinta 3.
-- **Stat** (700, 38px, 1, algarismos alinhados): os números da faixa de destaques.
+- **Stat** (700, 34px, 1, algarismos alinhados): os números da faixa de destaques.
 - **Lead** (400, 20px, 1.5–1.55): parágrafo de abertura das seções, em Tinta 2, com medida máxima de 68ch.
 - **Body** (400, 18px, 1.6): texto corrido. Leituras dos dashboards em 19px e notas em 16px.
 - **Achado** (serifa 600, 21px, 1.3): as frases da coluna de achados.
@@ -193,14 +193,16 @@ Monocromia de papel e tinta, com a paleta Tableau 10 dos dashboards reservada à
 
 ## Layout
 
-Coluna de conteúdo de 1200px dentro de um envoltório de 1296px (`48px` de margem de cada lado), igual à largura dos dashboards do Tableau, com `min-width: 1200px` no `body`. O desktop é o alvo principal: os embeds do Tableau têm largura fixa.
+Coluna de conteúdo de 1200px dentro de um envoltório de 1296px (`48px` de margem de cada lado), igual à largura dos dashboards do Tableau. Só o embed tem largura fixa; o texto se adapta.
 
-- **Primeira página:** grade de duas colunas, lead flexível + coluna de achados de 380px, separadas por um fio fino vertical. Logo abaixo, uma faixa de 4 números com fio de tinta em cima e fio fino embaixo.
+- **Telas estreitas (abaixo de 900px):** margem de 20px, todas as grades viram uma coluna, a manchete cai para 34px e os títulos de seção para 30px. Os números ficam em 2×2. No lugar do embed, cada painel mostra a prévia estática como link para o Tableau Public. O índice dos painéis e o menu rolam na horizontal.
+
+- **Primeira página:** grade de duas colunas, lead flexível + coluna de achados de 380px, separadas por um fio fino vertical. A faixa de 4 números fica na coluna da esquerda, logo abaixo dos botões, para a escala do projeto aparecer na primeira dobra.
 - **Seções:** 72px de respiro em cima e 96px embaixo, abertas por um fio de tinta. Cabeçalho de seção com até 780px de largura.
 - **Dashboards:** título com grade de 72px para o número + texto. Leitura e bastidores recuados 80px, alinhados ao título. O frame do viz tem 1200 × 827px.
-- **Grades internas:** pipeline em 5 colunas, glossário em 5 colunas, blocos de "Como foi feito" e "Dados" em 2 colunas com espaço de 56px, "Sobre" em 2fr/1fr. As colunas são separadas por fios finos verticais, não por espaço vazio sozinho.
+- **Grades internas:** pipeline em 5 colunas, glossário em 4 colunas, blocos de "Como foi feito" e "Dados" em 2 colunas com espaço de 56px, "Sobre" em 2fr/1fr. As colunas são separadas por fios finos verticais, não por espaço vazio sozinho.
 - **Ritmo:** múltiplos de 8 (8, 16, 24, 40, 56, 72) com ajustes finos (14px, 20px) para alinhamento óptico de texto.
-- **Navegação fixa no rodapé:** o rodapé reserva 112px livres para que o menu nunca cubra conteúdo. O índice dos dashboards fica fixo no topo (46px), e as âncoras compensam essa altura.
+- **Navegação fixa no rodapé:** o rodapé reserva 112px livres para que o menu nunca cubra conteúdo. Enquanto um painel ocupa a tela, o menu se recolhe para baixo, para que os 827px do painel caibam abaixo do índice numa tela de 900px. Ele volta ao receber foco pelo teclado. O índice dos dashboards fica fixo no topo (46px), e as âncoras compensam essa altura.
 
 ## Elevation & Depth
 
@@ -236,11 +238,25 @@ Preciso e contido: tinta sólida, cantos quase retos, estados discretos. A inter
 ### Data Tables
 - Libre Franklin 14px, com linhas separadas por fio fino e cabeçalho em kicker (11px, maiúsculas, Tinta 3) sobre fio de tinta. Números alinhados à direita, em tabular. Não há zebra nem fundo.
 
+### Links
+- Navegação e botões não levam sublinhado. Links dentro de texto corrido, tabelas e notas levam sublinhado de 1px no azul de link a 45%, para não dependerem só da cor. Os KPIs que têm definição no glossário são links em Tinta 3 com sublinhado pontilhado.
+
 ### Masthead
 - Linha de meta em sans de 12px numa grade de 3 colunas (disciplina · descrição · GitHub). Abaixo, o nome do projeto em display, centrado entre um fio fino em cima e o fio duplo embaixo.
 
 ### Viz Frame (dashboard incorporado)
-- Moldura de 1200 × 827px com fio fino. Antes de carregar, mostra a prévia estática do Tableau com um esmaecimento para branco nos 30% inferiores e o botão primário centrado embaixo. Durante o carregamento, `aria-busy`, um spinner no botão e o cursor de progresso. Se falhar, um painel de aviso com fio de tinta e sombra de sobreposição, sobre a prévia velada a 90% de branco.
+- Moldura de 1200 × 827px com fio fino. Antes de carregar, mostra a prévia estática do Tableau (uma `<img>` com lazy loading) sob um véu branco de 42%, com o rótulo "Prévia estática" no canto superior esquerdo e o botão primário no centro, para não cobrir as notas do rodapé do painel. Durante o carregamento, `aria-busy`, um spinner no botão e o cursor de progresso. Se falhar, um painel de aviso com fio de tinta e sombra de sobreposição, sobre a prévia velada a 90% de branco.
+- **Acessibilidade:** antes de cada moldura há um link "Pular o dashboard N", visível só ao receber foco, que leva aos bastidores. Quando o painel carrega, o foco vai para a moldura; quando falha, vai para "Abrir no Tableau Public".
+
+### Bus Matrix (matriz de barramento)
+- Tabela de dados com os fatos nas linhas e as dimensões conformadas nas colunas. Um quadrado de tinta de 9px marca o uso da dimensão, e um traço de 12px em Tinta 3 marca a ausência, com "sim" e "não" para leitores de tela. Substitui o screenshot do diagrama, que continua acessível por link.
+
+### Contact Sheet (folha de contatos)
+- Faixa com as prévias dos seis dashboards (WebP de 560px em `site/img/dashboards/`), abaixo da faixa de números na coluna da esquerda da primeira página. Mostra 3 por página (2 no celular) e rola na horizontal com scroll-snap. A altura das miniaturas ocupa o que sobra na coluna, para a base da faixa alinhar com o fim da coluna de achados; a imagem é recortada a partir do canto superior esquerdo, onde fica o título do painel.
+- Cada miniatura tem fio fino (que vira tinta no hover), o número do painel em serifa Tinta 3 e o nome em sans, e é um link para o painel. Os mesmos números aparecem nos rótulos da coluna de achados.
+- **Paginação:** quadrados de 8px à direita do título (contorno Tinta 3; tinta cheia na página atual, com `aria-current`), com área de toque de 24px. Funcionam por clique, swipe e Tab (focar uma miniatura de outra página rola a faixa até ela). Sem JS, a faixa continua rolável e os controles não aparecem.
+- **Passagem automática:** a cada 4 s, só com a faixa na tela e a aba visível. Para com o mouse em cima e com foco de teclado dentro dela; clicar num ponto reinicia a contagem. Um botão de pausar/retomar (ícone SVG de 10px, Tinta 3) fica à esquerda dos pontos (WCAG 2.2.2). Com "reduzir movimento" no sistema, começa pausada.
+- No celular, vem depois dos achados.
 
 ### Findings Column
 - Coluna de 380px com título em sans sobre fio de tinta. Cada achado tem um rótulo em sans de 12px (link para o painel) e a frase em serifa 600 de 21px, separados por fios finos.

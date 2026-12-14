@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=1280">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ENEM × Infraestrutura × PIB · Business Intelligence 2014–2023</title>
   <meta name="description" content="Projeto de Business Intelligence: em que medida a infraestrutura das escolas e o contexto econômico do município explicam o desempenho no ENEM (2014–2023)?">
 
@@ -20,6 +20,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
 <header class="masthead">
   <div class="wrap">
     <div class="masthead-meta">
@@ -31,7 +33,7 @@
   </div>
 </header>
 
-<main>
+<main id="conteudo" tabindex="-1">
 
   <!-- ============ INÍCIO ============ -->
   <section id="inicio" class="hero">
@@ -46,24 +48,40 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#dashboards">Ver dashboards</a>
-            <a class="btn btn-ghost" href="https://github.com/404Thomas/BI-Desempenho-Enem" target="_blank" rel="noopener">Repositório no GitHub ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/404Thomas/BI-Desempenho-Enem" target="_blank" rel="noopener">Repositório no GitHub<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (abre em nova aba)</span></a>
           </div>
+
+          <dl class="stats">
+            <div><dt>13,3 mi</dt><dd>inscritos concluintes no ENEM</dd></div>
+            <div><dt>287.515</dt><dd>registros escola-ano do Censo Escolar</dd></div>
+            <div><dt>5.570</dt><dd>municípios com PIB e população</dd></div>
+            <div><dt>10 anos</dt><dd>de 2014 a 2023, com a pandemia no meio</dd></div>
+          </dl>
+
+          <nav class="sheet" aria-labelledby="sheet-title">
+            <div class="sheet-head">
+              <h2 id="sheet-title" class="sheet-title">Os seis dashboards</h2>
+              <div class="sheet-dots" role="group" aria-label="Páginas das miniaturas" hidden></div>
+            </div>
+            <ol class="sheet-track" id="sheet-track">
+              <li><a href="#dash-panorama"><img src="img/dashboards/panorama.webp" alt="" width="560" height="373"><span class="sheet-cap"><span class="sheet-n">1</span>Panorama do ENEM</span></a></li>
+              <li><a href="#dash-infraestrutura"><img src="img/dashboards/infraestrutura.webp" alt="" width="560" height="373"><span class="sheet-cap"><span class="sheet-n">2</span>Infraestrutura e nota</span></a></li>
+              <li><a href="#dash-gap"><img src="img/dashboards/gap.webp" alt="" width="560" height="373"><span class="sheet-cap"><span class="sheet-n">3</span>Gap público-privado</span></a></li>
+              <li><a href="#dash-economia"><img src="img/dashboards/economia.webp" alt="" width="560" height="373"><span class="sheet-cap"><span class="sheet-n">4</span>Contexto econômico</span></a></li>
+              <li><a href="#dash-pandemia"><img src="img/dashboards/pandemia.webp" alt="" width="560" height="373"><span class="sheet-cap"><span class="sheet-n">5</span>Efeito da pandemia</span></a></li>
+              <li><a href="#dash-evolucao"><img src="img/dashboards/evolucao.webp" alt="" width="560" height="373"><span class="sheet-cap"><span class="sheet-n">6</span>Evolução da infraestrutura</span></a></li>
+            </ol>
+          </nav>
         </div>
 
         <aside class="findings" aria-labelledby="findings-title">
-          <h2 id="findings-title" class="findings-title">O que os dashboards já mostram</h2>
+          <h2 id="findings-title" class="findings-title">Principais achados</h2>
           <ul id="findings-list" class="findings-list">
             <!-- preenchido por js/main.js a partir do campo `achado` de DASHBOARDS -->
           </ul>
         </aside>
       </div>
 
-      <dl class="stats">
-        <div><dt>13,3 mi</dt><dd>inscritos concluintes no ENEM</dd></div>
-        <div><dt>287.515</dt><dd>registros escola-ano do Censo Escolar</dd></div>
-        <div><dt>5.570</dt><dd>municípios com PIB e população</dd></div>
-        <div><dt>10 anos</dt><dd>de 2014 a 2023, com a pandemia no meio</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -73,19 +91,20 @@
       <header class="section-head">
         <h2>Dashboards</h2>
         <p class="section-lead">
-          Cada dashboard responde a uma pergunta analítica definida na Etapa 1. Eles são interativos:
+          Cada dashboard responde a uma pergunta analítica. Eles são interativos:
           use os filtros de ano, região e rede, e clique nos mapas para filtrar o restante do painel.
           Abaixo de cada um, os bastidores da análise: hipóteses testadas, anomalias encontradas e decisões tomadas.
         </p>
-        <p class="pub-status" hidden><strong id="pub-count">6 de 6 publicados</strong>; os outros estão em construção.</p>
       </header>
 
       <dl class="glossary" aria-label="Indicadores usados nos dashboards">
-        <div><dt>Nota média</dt><dd>média das 4 provas objetivas e da redação, de quem esteve presente nas 4 provas</dd></div>
-        <div><dt>IIE</dt><dd>Índice de Infraestrutura Escolar, de 0 a 1: média de biblioteca, laboratório de informática, laboratório de ciências, quadra e internet</dd></div>
-        <div><dt>Alto desempenho</dt><dd>nota média igual ou acima de 600</dd></div>
-        <div><dt>Gap público-privado</dt><dd>nota da rede privada menos a da pública, só em municípios com as duas</dd></div>
-        <div><dt>PIB per capita real</dt><dd>a preços de 2023, deflacionado pelo IPCA</dd></div>
+        <div id="termo-nota"><dt>Nota média</dt><dd>média das 4 provas objetivas e da redação, de quem esteve presente nas 4 provas</dd></div>
+        <div id="termo-presenca"><dt>Taxa de presença</dt><dd>presentes nas 4 provas dividido pelos inscritos concluintes</dd></div>
+        <div id="termo-alto"><dt>Alto desempenho</dt><dd>nota média igual ou acima de 600</dd></div>
+        <div id="termo-iie"><dt>IIE</dt><dd>Índice de Infraestrutura Escolar, de 0 a 1: média de biblioteca, laboratório de informática, laboratório de ciências, quadra e internet</dd></div>
+        <div id="termo-quintil"><dt>Quintil (Q1 a Q5)</dt><dd>5 faixas dentro de cada ano, de Q1 (20% mais baixos) a Q5 (20% mais altos); empates ficam no mesmo quintil</dd></div>
+        <div id="termo-gap"><dt>Gap público-privado</dt><dd>nota da rede privada menos a da pública, só em municípios com as duas</dd></div>
+        <div id="termo-pib"><dt>PIB per capita real</dt><dd>a preços de 2023, deflacionado pelo IPCA</dd></div>
       </dl>
 
       <nav class="dash-index" aria-label="Índice dos dashboards">
@@ -150,7 +169,7 @@
           <table class="data-table">
             <thead><tr><th>Tabela</th><th>Grão</th></tr></thead>
             <tbody>
-              <tr><td><code>fato_desempenho_enem</code></td><td>1 inscrito concluinte do EM, por ano (~1 mi/ano)</td></tr>
+              <tr><td><code>fato_desempenho_enem</code></td><td>1 inscrito concluinte do EM, por ano (~1,3 mi/ano)</td></tr>
               <tr><td><code>fato_infraestrutura</code></td><td>1 escola com ensino médio em atividade, por ano</td></tr>
               <tr><td><code>fato_municipio</code></td><td>1 município por ano (PIB, população)</td></tr>
               <tr><td><code>dim_tempo</code></td><td>ano e período (pré, durante e pós-pandemia)</td></tr>
@@ -162,11 +181,22 @@
         </div>
       </div>
 
-      <figure class="model-fig">
-        <a href="img/modelo.png" target="_blank" rel="noopener" class="model-link">
-          <img src="img/modelo.png" alt="Diagrama do modelo estrela do Data Warehouse: três tabelas fato (desempenho no ENEM, infraestrutura e município) ligadas às dimensões tempo, localidade, rede e perfil" loading="lazy">
-        </a>
-        <figcaption>Modelo multidimensional do Data Warehouse. <a href="img/modelo.png" target="_blank" rel="noopener">Abrir em tamanho real ↗</a></figcaption>
+      <figure class="bus">
+        <table class="data-table bus-matrix">
+          <caption class="visually-hidden">Matriz de barramento: quais dimensões cada tabela fato usa</caption>
+          <thead>
+            <tr><th scope="col">Fato</th><th scope="col">Tempo</th><th scope="col">Localidade</th><th scope="col">Rede</th><th scope="col">Perfil</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>fato_desempenho_enem</code></th><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td></tr>
+            <tr><th scope="row"><code>fato_infraestrutura</code></th><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-off" aria-hidden="true"></span><span class="visually-hidden">não</span></td></tr>
+            <tr><th scope="row"><code>fato_municipio</code></th><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-on" aria-hidden="true"></span><span class="visually-hidden">sim</span></td><td><span class="bus-off" aria-hidden="true"></span><span class="visually-hidden">não</span></td><td><span class="bus-off" aria-hidden="true"></span><span class="visually-hidden">não</span></td></tr>
+          </tbody>
+        </table>
+        <figcaption>
+          Matriz de barramento do Data Warehouse. Tempo e Localidade são comuns às três fatos; Rede liga desempenho e infraestrutura.
+          <a href="img/modelo.png" target="_blank" rel="noopener">Diagrama completo, com colunas e chaves<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (abre em nova aba)</span></a>
+        </figcaption>
       </figure>
 
       <div class="two-col">
@@ -240,7 +270,7 @@
           <li>O ENEM se liga ao Censo Escolar por <strong>município, rede e ano</strong>, não por escola: as comparações nota × infraestrutura são sempre entre grupos.</li>
           <li><strong>Correlação não é causalidade.</strong> Municípios com mais infraestrutura também diferem em renda, perfil dos alunos e outros fatores.</li>
           <li>O ENEM não é censitário: participa quem se inscreve, e a composição dos inscritos muda ao longo dos anos, principalmente na pandemia.</li>
-          <li>O IIE usa só os 5 itens de infraestrutura presentes em toda a série 2014–2023. Como são itens de sim/não, o índice bate no teto quando a escola tem todos e deixa de diferenciar: é por isso que a nota cai no 5º quintil de IIE.</li>
+          <li>O IIE usa só os 5 itens de infraestrutura presentes em toda a série 2014–2023. Como são itens de sim/não, o índice bate no teto quando a escola tem todos e deixa de diferenciar. É a explicação mais provável para a nota cair no 5º quintil de IIE.</li>
           <li>Nos microdados de 2014, cerca de 60 mil concluintes de vários estados aparecem ligados a escolas privadas de Brasília. Os dados foram mantidos como o INEP publicou; o painel do gap abre em 2015.</li>
         </ul>
       </div>
@@ -258,12 +288,22 @@
           definição das bases, KPIs e modelo dimensional; construção do Data Warehouse e do ETL;
           e dashboards com a documentação final.
         </p>
-        <p>Desenvolvido por <strong>Thomas</strong>.</p>
+        <h3 class="sub">O que eu fiz</h3>
+        <p>
+          Projeto feito por <strong>Thomas</strong>, de ponta a ponta: extração dos microdados do INEP
+          e das APIs do IBGE, ETL em Python para padronizar dez anos de layouts, modelagem dimensional
+          e Data Warehouse em DuckDB, marts validados contra as tabelas fato, os seis dashboards no
+          Tableau Public e este site.
+        </p>
       </div>
-      <ul class="about-links">
-        <li><a href="https://github.com/404Thomas/BI-Desempenho-Enem" target="_blank" rel="noopener">Repositório do projeto ↗</a></li>
-        <li><a href="https://github.com/404Thomas" target="_blank" rel="noopener">GitHub ↗</a></li>
-      </ul>
+      <div>
+        <h3 class="sub">Contato</h3>
+        <ul class="about-links">
+          <li><a href="mailto:Thomas.Jefrsn@gmail.com">Thomas.Jefrsn@gmail.com</a></li>
+          <li><a href="https://github.com/404Thomas" target="_blank" rel="noopener">GitHub: 404Thomas<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+          <li><a href="https://github.com/404Thomas/BI-Desempenho-Enem" target="_blank" rel="noopener">Repositório do projeto<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (abre em nova aba)</span></a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
