@@ -69,11 +69,11 @@ p, li, dd { text-wrap: pretty; }
 .skip-link.skip-viz:focus { height: auto; padding: 10px 16px; margin-bottom: 8px; }
 main:focus { outline: none; }
 /* links dentro de texto corrido: sublinhados, para não depender só da cor */
-.dash-note a, .dash-reading a, .data-table a, .checklist a, .caveats a, .about p a, .bus figcaption a {
+.dash-note a, .dash-reading a, .data-table a, .checklist a, .caveats a, .about p a, .model-link a {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
 }
-.dash-note a:hover, .data-table a:hover, .bus figcaption a:hover { text-decoration-color: currentColor; }
+.dash-note a:hover, .data-table a:hover, .model-link a:hover { text-decoration-color: currentColor; }
 
 /* ===== Cabeçalho (masthead) ===== */
 .masthead { padding-top: 14px; }
@@ -467,16 +467,6 @@ main:focus { outline: none; }
 .data-table td:last-child, .data-table th:last-child { padding-right: 0; }
 .data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
 #dados .data-table td + td { white-space: nowrap; }
-
-/* matriz de barramento: fatos × dimensões conformadas */
-.bus { margin: 0 0 64px; }
-.bus-matrix { max-width: 780px; }
-.bus-matrix th[scope="row"] { font-size: 14px; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--ink); border-bottom-color: var(--line); }
-.bus-matrix thead th:not(:first-child), .bus-matrix td { text-align: center; width: 15%; }
-.bus-on, .bus-off { display: inline-block; vertical-align: middle; }
-.bus-on { width: 9px; height: 9px; background: var(--ink); }
-.bus-off { width: 12px; height: 1px; background: var(--ink-3); }
-.bus figcaption { max-width: 780px; margin-top: 12px; font: 400 13px/1.5 var(--sans); color: var(--ink-3); }
 
 .checklist { list-style: none; padding: 0; margin: 0; }
 .checklist li { position: relative; padding-left: 20px; margin-bottom: 14px; color: var(--ink-2); }

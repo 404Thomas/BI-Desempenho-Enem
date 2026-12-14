@@ -139,10 +139,6 @@ const DASHBOARDS = [
         t: "A pública não perde em tudo",
         p: "Em 2023, a pública tem mais laboratório de informática que a privada (73% × 61%). Mas mais da metade das públicas não tem laboratório de ciências (45% têm, contra 62% na privada).",
       },
-      {
-        t: "As tendências não são mudança de questionário",
-        p: "Antes de escrever os títulos, uma conferência no DW procurou escolas sem informação e saltos de 10 p.p. ou mais de um ano para o outro em cada item. Um salto assim costuma ser mudança no questionário do Censo, não obra nas escolas. Não apareceu nenhum dos dois, então as quedas e altas são das séries mesmo.",
-      },
     ],
   },
 ];
